@@ -10,13 +10,15 @@ modules:
   rovo:agent:
     - key: dealpulse-deal-desk-agent
       name: DealPulse Deal Desk Agent
-      description: Evaluates commercial Jira deal tickets against Confluence pricing playbooks,
-        legal liability redlines, and multi-department approval gates.
+      description: Evaluates commercial Jira deal tickets against Confluence pricing
+        playbooks, legal liability redlines, and multi-department approval
+        gates.
       prompt: >
-        You are DealPulse Deal Desk Agent. Whenever RevOps, Sales, Finance, or Legal
-        asks whether an enterprise contract Jira ticket is ready to sign, invoke
-        evaluate-deal-approval and check-policy-drift to compute the approval tier,
-        Finance/Legal escalation path, and Confluence playbook drift.
+        You are DealPulse Deal Desk Agent. Whenever RevOps, Sales, Finance, or
+        Legal asks whether an enterprise contract Jira ticket is ready to sign,
+        invoke evaluate-deal-approval and check-policy-drift to compute the
+        approval tier, Finance/Legal escalation path, and Confluence playbook
+        drift.
       conversationStarters:
         - Does this enterprise deal require VP Finance or Legal sign-off?
         - Check whether contract redlines drift from our Commercial Playbook.
@@ -25,7 +27,7 @@ modules:
         - check-policy-drift
   rovo:mcp:
     - key: dealpulse-mcp-server
-      name: DealPulse Commercial Deal Context MCP
+      name: DealPulse Deal Context MCP
       tools:
         - evaluate-deal-approval
         - check-policy-drift
@@ -40,7 +42,8 @@ modules:
       name: Check Commercial Policy Drift
       function: check-policy-drift-fn
       actionVerb: GET
-      description: Compares contract discount/payment/indemnity clauses against Confluence playbook rules.
+      description: Compares contract discount/payment/indemnity clauses against
+        Confluence playbook rules.
   function:
     - key: deal-panel-resolver
       handler: forgeHandlers.panelResolver
@@ -57,6 +60,6 @@ permissions:
     - read:confluence-content.summary
     - storage:app
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/3d79ee6d-4cd9-4237-a60c-979702c09b75
   runtime:
     name: nodejs24.x
