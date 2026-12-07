@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DealPulse Rovo — Commercial Deal-Desk &amp; Policy Drift Gate (Codegeist 2026)</title>
+<style>
+  :root {
+    --bg: #0c1322;
+    --panel: #151f33;
+    --border: #283a5c;
+    --blue: #4c9aff;
+    --mint: #36d399;
+    --amber: #f5b942;
+    --red: #ff5673;
+    --text: #eef4ff;
+    --muted: #93a7c8;
+  }
+  * { box-sizing: border-box; font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 18px; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 18px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; margin-bottom: 14px;
+  }
+  .brand h1 { margin: 0; font-size: 20px; color: var(--blue); }
+  .brand p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .badge { padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; border: 1px solid var(--mint); color: var(--mint); }
+  .badge.warn { border-color: var(--amber); color: var(--amber); }
+  .badge.hold { border-color: var(--red); color: var(--red); }
+  .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 14px; color: var(--blue); text-transform: uppercase; letter-spacing: 0.8px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+  select, input[type="range"] { width: 100%; background: #0d1626; border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 8px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  .kpi { background: #0f1829; border: 1px solid #243656; border-radius: 8px; padding: 10px; }
+  .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .kpi .val { font-size: 19px; font-weight: 700; margin-top: 3px; }
+  pre { background: #09101d; border: 1px solid #203150; border-radius: 8px; padding: 10px; font-size: 11.5px; color: #a7c4ed; max-height: 215px; overflow: auto; margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>DealPulse Rovo · Commercial Deal-Desk &amp; Legal Playbook Gate</h1>
+    <p>Atlassian Codegeist 2026 (Apps for Business Teams · Best Rovo Agent · Best MCP App · Runs on Atlassian Zero-Egress)</p>
+  </div>
+  <div id="decBadge" class="badge">FAST_TRACK_APPROVED (100/100)</div>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2>1. Jira Deal Context &amp; Confluence Playbook Guard</h2>
+    <label>Enterprise Preset Scenario</label>
+    <select id="preset" onchange="loadPreset()">
+      <option value="clean">REV-101 · Atlas BioHealth ($95K ARR, 12% Discount, Net 30)</option>
+      <option value="fin">REV-204 · NorthStar Freight ($240K ARR, 28% Discount, Net 90)</option>
+      <option value="hold">REV-309 · OmniCloud Bank ($360K ARR, 32% + Unlimited Liability Redline)</option>
+    </select>
+
+    <label>Discount Offered: <span id="dVal">12</span>%</label>
+    <input id="dRange" type="range" min="0" max="50" value="12" oninput="evalDeal()" />
+
+    <label>Payment Terms: Net <span id="nVal">30</span> Days</label>
+    <input id="nRange" type="range" min="15" max="120" step="15" value="30" oninput="evalDeal()" />
+
+    <div class="checks">
+      <label><input id="cSec" type="checkbox" checked onchange="evalDeal()" /> SOC2 Questionnaire Approved</label>
+      <label><input id="cLiab" type="checkbox" onchange="evalDeal()" /> Unlimited Liability Redline</label>
+      <label><input id="cPlay" type="checkbox" checked onchange="evalDeal()" /> Confluence Playbook Complete</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Multi-Team Approval Routing &amp; Rovo MCP Payload</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Confidence Score</div><div id="kScore" class="val">100 / 100</div></div>
+      <div class="kpi"><div class="lbl">Approvers Needed</div><div id="kApp" class="val" style="font-size:14px;">Deal Desk</div></div>
+    </div>
+    <pre id="mcpOut"></pre>
+  </div>
+</div>
+
+<script>
+function loadPreset() {
+  const p = document.getElementById("preset").value;
+  if (p === "clean") {
+    document.getElementById("dRange").value = 12; document.getElementById("nRange").value = 30;
+    document.getElementById("cSec").checked = true; document.getElementById("cLiab").checked = false; document.getElementById("cPlay").checked = true;
+  } else if (p === "fin") {
+    document.getElementById("dRange").value = 28; document.getElementById("nRange").value = 90;
+    document.getElementById("cSec").checked = true; document.getElementById("cLiab").checked = false; document.getElementById("cPlay").checked = true;
+  } else {
+    document.getElementById("dRange").value = 32; document.getElementById("nRange").value = 90;
+    document.getElementById("cSec").checked = false; document.getElementById("cLiab").checked = true; document.getElementById("cPlay").checked = false;
+  }
+  evalDeal();
+}
+
+function evalDeal() {
+  const d = +document.getElementById("dRange").value;
+  const n = +document.getElementById("nRange").value;
+  const sec = document.getElementById("cSec").checked;
+  const liab = document.getElementById("cLiab").checked;
+  const play = document.getElementById("cPlay").checked;
+  document.getElementById("dVal").textContent = d;
+  document.getElementById("nVal").textContent = n;
+
+  let score = 100;
+  const approvers = ["Deal Desk"];
+  const blockers = [];
+  if (d > 25) { score -= 28; approvers.push("VP Finance"); blockers.push(`Discount ${d}% exceeds 25% cap`); }
+  else if (d > 15) { score -= 12; approvers.push("Sales Director"); }
+  if (n >= 90) { score -= 18; approvers.push("Credit Committee"); blockers.push(`Net ${n} exceeds Net 60 ceiling`); }
+  else if (n > 45) { score -= 8; approvers.push("Finance Ops"); }
+  if (!sec) { score -= 18; approvers.push("InfoSec"); blockers.push("Missing SOC2 questionnaire"); }
+  if (liab) { score -= 20; approvers.push("General Counsel (Legal)"); blockers.push("Unapproved unlimited_liability clause"); }
+  if (!play) { score -= 20; blockers.push("Confluence playbook drift detected"); }
+  score = Math.max(0, Math.min(100, score));
+
+  let dec = "FAST_TRACK_APPROVED";
+  if (score < 55 || liab) dec = "HOLD_ESCALATION_REQUIRED";
+  else if (score < 85 || blockers.length > 0) dec = "CONDITIONAL_SIGN_OFF";
+
+  const badge = document.getElementById("decBadge");
+  badge.textContent = `${dec} (${score}/100)`;
+  badge.className = "badge" + (dec === "HOLD_ESCALATION_REQUIRED" ? " hold" : dec === "CONDITIONAL_SIGN_OFF" ? " warn" : "");
+  document.getElementById("kScore").textContent = `${score} / 100`;
+  document.getElementById("kApp").textContent = approvers.join(" · ");
+
+  document.getElementById("mcpOut").textContent = JSON.stringify({
+    protocol: "atlassian-rovo-mcp/v1",
+    tool: "evaluate-deal-approval",
+    runsOnAtlassian: true,
+    decision: dec,
+    confidenceScore: score,
+    requiredApprovers: approvers,
+    blockers,
+  }, null, 2);
+}
+evalDeal();
+</script>
+</body>
+</html>

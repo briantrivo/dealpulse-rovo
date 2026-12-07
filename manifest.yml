@@ -1,0 +1,62 @@
+modules:
+  jira:issuePanel:
+    - key: dealpulse-deal-desk-panel
+      resource: deal-panel
+      resolver:
+        function: deal-panel-resolver
+      viewportSize: medium
+      title: DealPulse Commercial Approval Gate
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: dealpulse-deal-desk-agent
+      name: DealPulse Deal Desk Agent
+      description: Evaluates commercial Jira deal tickets against Confluence pricing playbooks,
+        legal liability redlines, and multi-department approval gates.
+      prompt: >
+        You are DealPulse Deal Desk Agent. Whenever RevOps, Sales, Finance, or Legal
+        asks whether an enterprise contract Jira ticket is ready to sign, invoke
+        evaluate-deal-approval and check-policy-drift to compute the approval tier,
+        Finance/Legal escalation path, and Confluence playbook drift.
+      conversationStarters:
+        - Does this enterprise deal require VP Finance or Legal sign-off?
+        - Check whether contract redlines drift from our Commercial Playbook.
+      actions:
+        - evaluate-deal-approval
+        - check-policy-drift
+  rovo:mcp:
+    - key: dealpulse-mcp-server
+      name: DealPulse Commercial Deal Context MCP
+      tools:
+        - evaluate-deal-approval
+        - check-policy-drift
+  action:
+    - key: evaluate-deal-approval
+      name: Evaluate Deal Approval
+      function: evaluate-deal-fn
+      actionVerb: GET
+      description: Computes commercial approval readiness (0-100), required approvers,
+        and risk blockers for a Jira deal ticket.
+    - key: check-policy-drift
+      name: Check Commercial Policy Drift
+      function: check-policy-drift-fn
+      actionVerb: GET
+      description: Compares contract discount/payment/indemnity clauses against Confluence playbook rules.
+  function:
+    - key: deal-panel-resolver
+      handler: forgeHandlers.panelResolver
+    - key: evaluate-deal-fn
+      handler: forgeHandlers.evaluateDealAction
+    - key: check-policy-drift-fn
+      handler: forgeHandlers.checkPolicyDriftAction
+resources:
+  - key: deal-panel
+    path: src/ui
+permissions:
+  scopes:
+    - read:jira-work
+    - read:confluence-content.summary
+    - storage:app
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs24.x

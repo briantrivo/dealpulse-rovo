@@ -1,0 +1,22 @@
+{
+  "name": "dealpulse-rovo",
+  "version": "1.0.0",
+  "description": "DealPulse Rovo — Commercial Deal-Desk Approval Gate, Legal Redline Auditor & Confluence Playbook Drift MCP for Atlassian Codegeist 2026 (Apps for Business Teams)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/dealRiskEngine.test.mjs",
+    "demo": "node src/cliDemo.mjs"
+  },
+  "keywords": [
+    "atlassian-forge",
+    "rovo-agent",
+    "rovo-mcp",
+    "apps-for-business-teams",
+    "codegeist-2026",
+    "revops"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@forge/resolver": "^2.0.2"
+  }
+}
