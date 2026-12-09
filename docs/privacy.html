@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy &amp; Security Policy — DealPulse Rovo</title>
+  <style>
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #090d16; color: #e2e8f0; line-height: 1.65; padding: 32px 20px; }
+    .wrap { max-width: 860px; margin: 0 auto; background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 32px; }
+    h1 { font-size: 26px; margin-bottom: 6px; color: #f8fafc; }
+    h2 { font-size: 18px; margin-top: 24px; margin-bottom: 10px; color: #38bdf8; }
+    p, li { color: #cbd5e1; font-size: 14.5px; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 5px; font-family: Consolas, monospace; font-size: 13px; color: #34d399; }
+    .meta { font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
+    a { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Privacy &amp; Data Security Policy — DealPulse Rovo</h1>
+    <div class="meta">Effective Date: December 9, 2026 &bull; Vendor: Brian Tri Vo (Individual Developer) &bull; App ID: <code>3d79ee6d-4cd9-4237-a60c-979702c09b75</code></div>
+
+    <h2>1. Atlassian Hosted Architecture (Runs on Atlassian)</h2>
+    <p>DealPulse Rovo runs 100% natively on Atlassian Forge serverless compute (<code>nodejs24.x</code>) and Atlassian-hosted storage. The application makes zero external HTTP calls, transmits zero data to third-party servers, and stores zero customer Jira or Confluence content outside your tenant's Atlassian Cloud boundary.</p>
+
+    <h2>2. Exact Forge Scopes Requested &amp; Justification</h2>
+    <ul>
+      <li><code>read:jira-work</code> — Reads only the active Jira issue fields (deal ACV, discount %, payment terms, legal redlines) inside the Jira Deal Desk panel and Rovo actions to evaluate approval readiness scores and required sign-offs.</li>
+      <li><code>read:confluence-content.summary</code> — Reads commercial playbook summary policy rules from Confluence so <code>check-policy-drift</code> can compare live deal terms against company thresholds.</li>
+      <li><code>storage:app</code> — Stores transient deterministic audit evaluation results and rubric state strictly inside encrypted Atlassian Forge App Storage scoped to the host site.</li>
+    </ul>
+
+    <h2>3. No External PII Retention &amp; GDPR Compliance</h2>
+    <p>DealPulse Rovo does not collect personal email addresses, passwords, payment card details, or third-party tracking cookies. Because all cached rubric snapshots stay inside tenant-scoped Atlassian Forge Storage, uninstalling DealPulse Rovo automatically removes access and erases app storage within Atlassian's standard deletion lifecycle. Users wishing to trigger immediate deletion or rectification under GDPR/CCPA may remove any stored entries via Jira app settings or contact <a href="mailto:trivomanulife@gmail.com">trivomanulife@gmail.com</a>.</p>
+
+    <h2>4. Data Security &amp; Encryption</h2>
+    <p>All Jira, Confluence, Rovo Agent, and Rovo MCP Server invocations execute over Atlassian-managed TLS with OAuth 2.0 scope enforcement handled exclusively by Atlassian Forge.</p>
+
+    <p style="margin-top:24px"><a href="./support.html">Support SLA</a> &bull; <a href="./terms.html">Terms of Service</a> &bull; <a href="./index.html">Live Deal-Desk Panel</a></p>
+  </div>
+</body>
+</html>
